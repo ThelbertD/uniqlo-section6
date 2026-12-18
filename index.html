@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNIQLO Section 6 explained</title>
-<meta name="description" content="A short, phone-friendly study guide to Section 6 (IT Infrastructure) of a UNIQLO supply chain case study: EDI, RFID, data warehouse, ERP, API, and the six-step IT loop in Figure 4.">
+<title>UNIQLO Sections 6 and 7</title>
+<meta name="description" content="A short, phone-friendly study guide to Section 6 (IT Infrastructure) of a UNIQLO supply chain case study: EDI, RFID, data warehouse, ERP, API, and the six-step IT loop in Figure 4, plus Section 7's 12-month rollout timeline and KPI scorecard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -67,6 +67,19 @@ td:first-child{font-weight:700;width:38%}
 .say{background:var(--ink);color:var(--bg);padding:16px;margin-top:16px;font-weight:600;border-radius:8px}
 .fix{background:var(--brick);color:#fff}
 .fix ol{padding-left:20px;margin:0;max-width:70ch}.fix li{margin-bottom:8px}
+.gantt{display:grid;gap:10px;margin:4px 0 6px}
+.gr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;align-items:center}
+.gr>b{font-size:14px;line-height:1.25}
+.track{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:var(--bg);border-radius:6px;height:30px}
+.alt .track{background:var(--panel)}
+.bar{background:var(--c);color:#fff;border-radius:6px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:12px;color:var(--mute);text-align:center;margin-left:calc(min(9em,40%) + 10px)}
+.gy{--c:#7d7871}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:6px}
+.kpi div{border-top:3px solid var(--ink);padding-top:8px}
+.kpi h3{margin:0 0 6px;font-size:17px}
+.kpi p{font-size:15px;margin:0 0 4px;display:flex;justify-content:space-between;gap:10px}
+.kpi p strong{color:var(--brick);white-space:nowrap}
 footer{font-size:13px;color:var(--mute);text-align:center;padding:18px 16px 28px}
 </style>
 </head>
@@ -74,7 +87,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:18px 16px 28px
 
 <header class="band">
  <div class="wrap">
-  <div class="kicker">UNIQLO MCO · Group 6 · Section 6</div>
+  <div class="kicker">UNIQLO MCO · Group 6 · Sections 6 and 7</div>
   <h1>Four IT tools, one loop</h1>
   <p class="lede">Scan it, record it, share it, analyse it, decide, act, repeat. Tap a step.</p>
   <div class="loop" aria-label="Figure 4: IT Architecture and System Integration Workflow">
@@ -90,7 +103,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:18px 16px 28px
 </header>
 
 <nav aria-label="Sections">
- <a href="#tools">4 tools</a><a href="#api">API + ERP</a><a href="#rfid">RFID</a><a href="#erp">ERP modules</a><a href="#fig4">Figure 4</a><a href="#example">Example</a><a href="#fixes">Fixes</a>
+ <a href="#tools">4 tools</a><a href="#api">API + ERP</a><a href="#rfid">RFID</a><a href="#erp">ERP modules</a><a href="#fig4">Figure 4</a><a href="#example">Example</a><a href="#s7">7.1 Timeline</a><a href="#kpis">7.2 KPIs</a><a href="#fixes">Fixes</a>
 </nav>
 
 <section class="band" id="tools">
@@ -168,10 +181,56 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:18px 16px 28px
  </div>
 </section>
 
+<section class="band" id="s7" style="border-top:6px solid var(--ink)">
+ <div class="wrap">
+  <div class="kicker">Section 7</div>
+  <h2>12-month rollout in 3 overlapping phases (7.1)</h2>
+  <div class="mo"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  <div class="gantt">
+   <div class="gr"><b>Phase 1: IT (ERP, EDI, RFID)</b><div class="track"><span class="bar" style="--c:var(--ink);grid-column:1/7;color:var(--bg)">M1–6</span></div></div>
+   <div class="gr"><b>Phase 2: Push-Pull &amp; network</b><div class="track"><span class="bar b" style="grid-column:5/11">M5–10</span></div></div>
+   <div class="gr"><b>Phase 3: Reverse &amp; pricing</b><div class="track"><span class="bar g" style="grid-column:9/13">M9–12</span></div></div>
+   <div class="gr"><b>Training &amp; KPI review</b><div class="track"><span class="bar gy" style="grid-column:1/13">M1–12</span></div></div>
+  </div>
+  <p style="margin-top:14px">Phases overlap so each one builds on systems already running.</p>
+  <ul class="steps">
+   <li class="o"><span class="n">3</span><div><b>Month 3:</b> ERP and EDI live; RFID tracks factory to hub.</div></li>
+   <li class="o"><span class="n">6</span><div><b>Month 6:</b> dashboards live; greige-fabric pilot starts.</div></li>
+   <li class="o"><span class="n">8</span><div><b>Month 8:</b> Kanban stores and nearshore trial reviewed.</div></li>
+   <li class="o"><span class="n">10</span><div><b>Month 10:</b> RE.UNIQLO return sorting runs at pilot hub.</div></li>
+   <li class="o"><span class="n">12</span><div><b>Month 12:</b> full rollout decision based on KPIs.</div></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band alt" id="kpis">
+ <div class="wrap">
+  <h2>KPIs measure if it worked (7.2)</h2>
+  <p>Internal = how UNIQLO runs. External = how customers and competitors see it.</p>
+  <div class="kpi">
+   <div><h3>Cost</h3><p>Markdown loss<strong>−20%</strong></p><p>Spot air freight share<strong>≤ 15%</strong></p><p>Season-end deadstock<strong>−90%</strong></p></div>
+   <div><h3>Customer service</h3><p>Core sizes in stock<strong>≥ 97%</strong></p><p>Online on-time delivery<strong>≥ 95%</strong></p><p>Order fill rate<strong>≥ 98%</strong></p></div>
+   <div><h3>Productivity</h3><p>Supplier on-time<strong>≥ 95%</strong></p><p>Pull lead time<strong>−30%</strong></p><p>RFID stock accuracy<strong>≥ 98%</strong></p><p>Hub picks per hour<strong>+15%</strong></p></div>
+   <div><h3>Assets</h3><p>Inventory turnover<strong>+15%</strong></p><p>Days of inventory<strong>−10 days</strong></p><p>Returns kept from landfill<strong>≥ 85%</strong></p></div>
+   <div><h3>Customers (external)</h3><p>Satisfaction (CSAT)<strong>≥ 85%</strong></p><p>NPS<strong>+5 pts</strong></p><p>Stockout complaints<strong>−25%</strong></p><p>RE.UNIQLO participation<strong>+20%</strong></p></div>
+   <div><h3>Benchmark (external)</h3><p>Turnover, lead time, markdown<strong>≥ industry avg</strong></p><p>Compared with<strong>Zara, H&amp;M</strong></p><p>Circularity<strong>yearly report</strong></p></div>
+  </div>
+  <h3 style="margin-top:22px">How it's monitored</h3>
+  <ul class="pts">
+   <li><b>Live:</b> dashboards from the data warehouse, no manual reports.</li>
+   <li><b>Monthly:</b> cost, service and productivity review.</li>
+   <li><b>Quarterly:</b> supplier scorecards and customer surveys.</li>
+   <li><b>End of each phase:</b> go/no-go. A KPI missing its target by over 10% needs a fix plan first.</li>
+  </ul>
+  <div class="say">Section 7 closes the loop: the roadmap says when, the KPIs prove the Section 1.3 goals were met.</div>
+ </div>
+</section>
+
 <section class="band fix" id="fixes">
  <div class="wrap">
   <h2>Before submitting</h2>
   <ol>
+   <li>The template's instruction prompts are still in Sections 1.3, 3, 6 and 7 (e.g. "Specify the hardware and software stack…"). The template says to remove them.</li>
    <li>Figure 4 says "colour" and "Analyse"; the report uses American spelling. Pick one.</li>
    <li>4 layers = tools, 6 steps = process.</li>
    <li>Figure shows ERP and Data Warehouse together, but they are separate systems.</li>
