@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UNIQLO Section 6 explained</title>
-<meta name="claude:search" content="A phone-friendly study guide explaining Section 6, Information Technology Infrastructure, of a UNIQLO supply chain case study. It walks through EDI, RFID and barcode scanning, the data warehouse, ERP modules, and every part of the IT architecture loop figure, with a worked example. Styled as a clean ruled report with a drawn six-step cycle diagram.">
+<meta name="claude:search" content="A phone-friendly study guide explaining Section 6, Information Technology Infrastructure, of a UNIQLO supply chain case study. It walks through EDI, RFID and barcode scanning, the data warehouse, ERP modules, and every part of the IT architecture loop figure, with a worked example and a short explainer of what API and ERP mean. Styled as a clean ruled report with a drawn six-step cycle diagram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -139,7 +139,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:20px 16px 32px
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#layers">The 4 layers</a><a href="#edi">6.1 EDI</a><a href="#rfid">6.2 RFID</a><a href="#dw">6.3 Data Warehouse</a><a href="#erp">6.4 ERP</a><a href="#fig4">Figure 4</a><a href="#example">Example</a><a href="#rubric">Rubric links</a><a href="#fixes">Fixes</a>
+ <a href="#layers">The 4 layers</a><a href="#edi">6.1 EDI</a><a href="#rfid">6.2 RFID</a><a href="#dw">6.3 Data Warehouse</a><a href="#erp">6.4 ERP</a><a href="#why">API + ERP</a><a href="#fig4">Figure 4</a><a href="#example">Example</a><a href="#rubric">Rubric links</a><a href="#fixes">Fixes</a>
 </nav>
 
 <section class="band" id="layers">
@@ -218,6 +218,17 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:20px 16px 32px
     <tr><td>Pricing &amp; Revenue Mgmt</td><td>Applies Limited Offer caps and staged markdowns automatically from RFID sell-through</td></tr>
    </tbody>
   </table></div>
+ </div>
+</section>
+
+<section class="band" id="why" style="border-top:3px solid var(--ink)">
+ <div class="wrap">
+  <h2>API and ERP in short</h2>
+  <div class="layers">
+   <div><b>ERP</b><em>Enterprise Resource Planning</em><p><b>Meaning:</b> one shared system for every department inside UNIQLO.<br><b>Why use it:</b> one sale updates stock, finance and reorders at once, so all departments see the same numbers.</p></div>
+   <div><b>API</b><em>Application Programming Interface</em><p><b>Meaning:</b> a connector that lets two computer systems talk to each other instantly.<br><b>Why use it:</b> links the ERP to the website, app and carriers, so orders and tracking flow automatically. The report uses EDI, an older standard, for documents sent to suppliers.</p></div>
+  </div>
+  <p style="margin-top:16px"><b>Together:</b> the ERP decides what's needed, and the API or EDI sends it to the systems outside UNIQLO.</p>
  </div>
 </section>
 
