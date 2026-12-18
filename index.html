@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIQLO Section 6 explained</title>
+<meta name="claude:search" content="A phone-friendly study guide explaining Section 6, Information Technology Infrastructure, of a UNIQLO supply chain case study. It walks through EDI, RFID and barcode scanning, the data warehouse, ERP modules, and every part of the IT architecture loop figure, with a worked example. Styled as a clean ruled report with a drawn six-step cycle diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#55504a,#aaa39a);
+--panel:light-dark(#fff,#221f1c);--rule:light-dark(#cfcac2,#3a3531);
+--brick:light-dark(#c8371e,#ff6a4d);--green:light-dark(#1f7a4d,#4cc88a);--blue:light-dark(#1f5fbf,#6aa5ff);--org:light-dark(#b8590f,#ffa154);
+--core:light-dark(#111,#eeeae4);--coreink:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(32px,7vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,4.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800}
+h3{font-size:19px;margin:22px 0 6px;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--mute)}
+.kicker{color:var(--brick);font-weight:700;font-size:15px;margin-bottom:8px}
+.sub{color:var(--mute);margin-bottom:18px}
+a{color:inherit}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--ink);scrollbar-width:none}
+nav.scroll a{flex:none;color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav.scroll a:focus-visible,.step:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.alt{background:var(--panel)}
+
+/* the loop figure */
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 36px;margin-top:22px;position:relative}
+.step{display:block;text-decoration:none;background:var(--panel);border:2px solid var(--c);border-radius:12px;padding:14px;position:relative;min-height:44px}
+.alt .step{background:var(--bg)}
+.step b{display:flex;align-items:center;gap:10px;font-size:18px}
+.step b i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.step span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.4}
+.step small{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--c)}
+.g{--c:var(--green)}.b{--c:var(--blue)}.o{--c:var(--org)}
+.core{grid-column:1/-1;background:var(--core);color:var(--coreink);border-radius:12px;padding:16px;text-align:center;margin:8px 8%}
+.core b{font-size:19px;display:block}.core span{font-size:14px;opacity:.8}
+.ar{position:absolute;font-weight:800;color:var(--ink);font-size:22px;line-height:1}
+.r{right:-28px;top:50%;transform:translateY(-50%)}.l{left:-28px;top:50%;transform:translateY(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--mute)}
+.legend em{font-style:normal;display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.vert{display:none}
+@media(max-width:640px){
+ .loop{grid-template-columns:minmax(0,1fr);gap:22px}
+ .core{order:-1;margin:0}
+ .s1{order:1}.s2{order:2}.s3{order:3}.s4{order:4}.s5{order:5}.s6{order:6}
+ .ar{display:none}
+ .step:not(.s6)::after{content:"↓";position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);font-weight:800;font-size:18px}
+ .s6::after{content:"↺ back to step 1";position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:13px;font-weight:700;color:var(--green)}
+ .loop{padding-bottom:18px}
+}
+
+/* layers */
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:2px;background:var(--rule);border:2px solid var(--ink);margin-top:18px}
+.layers div{background:var(--panel);padding:16px}
+.layers b{font-size:20px;display:block}
+.layers em{font-style:normal;color:var(--brick);font-weight:700;font-size:14px;display:block;margin:2px 0 6px}
+.layers p{font-size:15px;margin:0}
+
+/* tables */
+.tbl{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;border-top:3px solid var(--ink);background:var(--panel)}
+th{text-align:left;font-size:14px;padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px}
+td:first-child{font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+
+/* numbered lists */
+ol.uses{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+ol.uses li{background:var(--panel);padding:14px 16px;border-left:4px solid var(--ink)}
+.alt ol.uses li{background:var(--bg)}
+ol.uses b{display:block;font-size:17px;margin-bottom:2px}
+.link{display:inline-block;font-size:13px;font-weight:700;color:var(--brick);margin-top:4px}
+.match{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.match div{border:1.5px solid var(--ink);padding:8px;font-size:14px;text-align:center}
+.match div b{display:block;font-size:14px;margin:0}
+@media(max-width:420px){.match{grid-template-columns:minmax(0,1fr)}}
+
+/* step detail */
+.detail{display:grid;gap:14px;margin-top:16px}
+.det{background:var(--panel);border-top:5px solid var(--c);padding:16px}
+.det h3{margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.det h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.det q{display:block;font-style:italic;color:var(--mute);margin:4px 0 8px;font-size:15px}
+.det q::before,.det q::after{content:""}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--c);color:#fff;padding:3px 9px;border-radius:999px}
+
+/* walkthrough */
+.walk{list-style:none;padding:0;margin:16px 0 0;counter-reset:w}
+.walk li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.walk li::before{counter-increment:w;content:counter(w);width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center}
+.walk b{display:block}
+
+.ties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:16px}
+.ties div{border-top:3px solid var(--ink);padding-top:10px}
+.ties b{display:block;font-size:17px}
+.ties p{font-size:15px}
+.fix{background:var(--brick);color:#fff}
+.fix h2{color:#fff}
+.fix ol{padding-left:20px;margin:12px 0 0;max-width:72ch}
+.fix li{margin-bottom:12px}
+footer{font-size:13px;color:var(--mute);text-align:center;padding:20px 16px 32px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="kicker">UNIQLO MCO · Group 6 · Section 6 study guide</div>
+  <h1>Four IT tools, one continuous loop</h1>
+  <p class="lede">Section 6 shows how UNIQLO's factories, hubs, stores and website share the same data instantly. Scans feed the ERP, EDI shares it with partners, the data warehouse analyses it, planners decide, and the results loop back. Tap any step to jump to its explanation.</p>
+
+  <div class="loop" aria-label="Figure 4: IT Architecture and System Integration Workflow">
+   <a class="step g s1" href="#d1"><b><i>1</i>Capture</b><span>RFID, barcode &amp; POS scans by SKU, size and colour</span><small>Barcode / RFID</small><em class="ar r" aria-hidden="true">→</em></a>
+   <a class="step b s2" href="#d2"><b><i>2</i>Transact</b><span>ERP updates inventory, finance &amp; omnichannel orders in real time</span><small>ERP</small><em class="ar r" aria-hidden="true">→</em></a>
+   <a class="step b s3" href="#d3"><b><i>3</i>Exchange</b><span>EDI sends POs, ASNs, invoices &amp; sell-through to suppliers and carriers</span><small>EDI</small></a>
+   <a class="core" href="#center" style="text-decoration:none"><b>Unified ERP + Data Warehouse</b><span>Single source of truth · Factories · Hubs · Stores · E-commerce · RE.UNIQLO</span></a>
+   <a class="step g s6" href="#d6"><b><i>6</i>Execute</b><span>Factories, hubs &amp; stores act; new scan data loops back to Step 1</span><small>All partners</small></a>
+   <a class="step o s5" href="#d5"><b><i>5</i>Decide</b><span>Push volumes, Pull dyeing, ocean vs. air freight, markdown stages</span><small>Human planners</small><em class="ar l" aria-hidden="true">←</em></a>
+   <a class="step o s4" href="#d4"><b><i>4</i>Analyse</b><span>Data warehouse builds forecasts, MILP scenarios &amp; pricing triggers</span><small>Data Warehouse</small><em class="ar l" aria-hidden="true">←</em></a>
+  </div>
+  <div class="legend">
+   <span class="g"><em></em>Green: real-world action (scan, do the work)</span>
+   <span class="b"><em></em>Blue: process and share the data</span>
+   <span class="o"><em></em>Orange: think and decide</span>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#layers">The 4 layers</a><a href="#edi">6.1 EDI</a><a href="#rfid">6.2 RFID</a><a href="#dw">6.3 Data Warehouse</a><a href="#erp">6.4 ERP</a><a href="#fig4">Figure 4</a><a href="#example">Example</a><a href="#rubric">Rubric links</a><a href="#fixes">Fixes</a>
+</nav>
+
+<section class="band" id="layers">
+ <div class="wrap">
+  <h2>Each layer has one job</h2>
+  <p class="sub">The four opening bullets are the textbook definitions; 6.1–6.4 apply each one to UNIQLO, which is what the rubric rewards.</p>
+  <div class="layers">
+   <div><b>EDI</b><em>The messenger</em><p>Computer-to-computer business documents between UNIQLO and outside partners: factories, dye houses, carriers.</p></div>
+   <div><b>Barcode / RFID</b><em>The eyes</em><p>Tags and scanners that record which garment, size and colour moved where, at every node.</p></div>
+   <div><b>Data Warehouse</b><em>The memory</em><p>A separate store of historical data used for forecasts and analysis, without slowing live sales.</p></div>
+   <div><b>ERP</b><em>The brain</em><p>One shared database for every department: the single source of operational truth.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="edi">
+ <div class="wrap">
+  <h2>6.1 EDI moves documents between companies with no paper</h2>
+  <ol class="uses">
+   <li><b>Paperless document exchange</b>Purchase orders, advance shipping notices (ASNs), invoices and quality reports flow automatically between UNIQLO and its factories in China, Vietnam, Bangladesh, Indonesia and India. No typing or emailing orders, so fewer errors and less delay.</li>
+   <li><b>Automated billing: the three-way match</b>The ERP compares three records. If all agree, the supplier is paid automatically; if not, it's flagged.
+    <div class="match"><div><b>Purchase order</b>what was ordered</div><div><b>Goods receipt</b>what RFID counted at the hub</div><div><b>Invoice</b>what the supplier bills</div></div></li>
+   <li><b>Real-time demand and supply sharing</b>Daily sell-through goes to fabric mills and dye houses, so they see which colours and sizes actually sell <i>before</i> dyeing the greige fabric. Real demand replaces guesses, which reduces the bullwhip effect.<br><span class="link">Links to 3.2 decoupling point and 3.3 bullwhip</span></li>
+   <li><b>E-commerce integration</b>Website and app orders go straight into the regional distribution center's queue. Carrier labels and tracking updates are exchanged electronically.<br><span class="link">Links to Model 3 in 2.2</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="rfid">
+ <div class="wrap">
+  <h2>6.2 RFID follows every garment from factory to recycling</h2>
+  <p class="sub">Each tag holds the SKU, size and colour. Here is where it gets scanned:</p>
+  <div class="tbl"><table class="stack">
+   <thead><tr><th>Node</th><th>Scanned at</th><th>Why it matters</th></tr></thead>
+   <tbody>
+    <tr><td>Partner factories</td><td>End of sewing line, packing</td><td>Confirms quantities made and automatically creates the ASN</td></tr>
+    <tr><td>Ports &amp; consolidation</td><td>Container loading and unloading</td><td>Nothing goes missing; separates ocean lots from air lots</td></tr>
+    <tr><td>Regional hubs (e.g., Netherlands)</td><td>Receiving, robotic put-away, picking, sorting</td><td>Counts whole cartons without opening them; accurate picking</td></tr>
+    <tr><td>Retail stores</td><td>Backroom, shelves, self-checkout POS</td><td>Live store stock; low counts trigger Kanban replenishment</td></tr>
+    <tr><td>E-commerce fulfillment</td><td>Pick, pack, carrier handover</td><td>Customer gets the right item, size and colour</td></tr>
+    <tr><td>RE.UNIQLO reverse flow</td><td>Collection bins, inspection, re-tagging</td><td>Identifies fabric; sorts into restock, resale/donation, repair or recycling (4.2)</td></tr>
+   </tbody>
+  </table></div>
+  <p style="margin-top:14px"><b>Backups:</b> barcodes on cartons are the cheap fallback when an RFID read fails, and optical vision cameras at hub sorters read labels and spot damaged boxes.</p>
+ </div>
+</section>
+
+<section class="band alt" id="dw">
+ <div class="wrap">
+  <h2>6.3 The data warehouse turns history into forecasts</h2>
+  <p><b>In:</b> ERP, POS, e-commerce, RFID scans, EDI, Customer Center feedback, weather feeds and RE.UNIQLO returns, loaded <b>every night</b>.</p>
+  <p><b>Why separate:</b> heavy analysis runs here, so store checkouts and warehouse work never slow down.</p>
+  <p><b>Organized by:</b> product, size and colour, store and region, season, week and channel. That answers questions like “how did HEATTECH sell against temperature over the last three winters?”</p>
+  <h3>It feeds four parts of the report</h3>
+  <ol class="uses">
+   <li><b>Push planning</b>Demand forecasts for Stage 1 of the MILP model. <span class="link">5.1</span></li>
+   <li><b>Pull &amp; reverse recourse</b>Demand, yield and return-volume scenarios for Stage 2. <span class="link">5.1</span></li>
+   <li><b>Revenue management</b>Littlewood protection levels and three-stage markdown timing. <span class="link">5.2</span></li>
+   <li><b>Performance monitoring</b>Supplier scorecards and KPI dashboards. <span class="link">7.2</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="erp">
+ <div class="wrap">
+  <h2>6.4 One ERP keeps every department on the same numbers</h2>
+  <p class="sub">One platform (e.g., SAP S/4HANA or Oracle Cloud ERP), one data model in every region. A change in one module updates all the others instantly.</p>
+  <div class="tbl"><table class="stack">
+   <thead><tr><th>Module</th><th>What it handles for UNIQLO</th></tr></thead>
+   <tbody>
+    <tr><td>Financials</td><td>Cost of goods, ocean vs. air freight, markdown losses, supplier payments, profit by product line</td></tr>
+    <tr><td>Inventory Management</td><td>One view of all stock: factories, in transit, hubs, stores and the RE.UNIQLO reverse flow</td></tr>
+    <tr><td>Procurement</td><td>Greige-fabric commitments, purchase orders, supplier contracts, compliance</td></tr>
+    <tr><td>Production Planning</td><td>Push schedules for core basics; Pull dyeing and finishing orders triggered by Kanban</td></tr>
+    <tr><td>Omnichannel Order Mgmt</td><td>Combines store, web and app orders; routes each to a hub or store for Model 3 delivery or click-and-collect</td></tr>
+    <tr><td>Pricing &amp; Revenue Mgmt</td><td>Applies Limited Offer caps and staged markdowns automatically from RFID sell-through</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band alt" id="fig4">
+ <div class="wrap">
+  <h2>Figure 4, part by part</h2>
+  <p class="sub">6.5 turns the four layers into six steps that repeat forever. Top row runs left to right (collect and share), the right arrow drops into analysis, the bottom row runs right to left (decide and act), and the left arrow climbs back to Capture.</p>
+
+  <div class="det" id="center" style="--c:var(--ink)">
+   <h3>The center box: Unified ERP + Data Warehouse</h3>
+   <q>Single source of truth · Factories · Hubs · Stores · E-commerce · RE.UNIQLO</q>
+   <p>The hub of the whole system. All six steps read from it or write to it, and every location, including the reverse flow, works from the same data, so no department keeps conflicting numbers. It's dark and central because everything depends on it.</p>
+  </div>
+
+  <div class="detail">
+   <div class="det g" id="d1"><h3><i>1</i>Capture</h3><q>RFID, barcode &amp; POS scans by SKU, size and colour</q><p>Every sale, delivery and return is recorded the moment it happens. This is where data enters the system.</p><span class="tag">Layer: Barcode / RFID (6.2)</span></div>
+   <div class="det b" id="d2"><h3><i>2</i>Transact</h3><q>ERP updates inventory, finance &amp; omnichannel orders in real time</q><p>The ERP takes each scan and updates stock, accounting and orders at once. Online orders are routed to the nearest regional hub.</p><span class="tag">Layer: ERP (6.4)</span></div>
+   <div class="det b" id="d3"><h3><i>3</i>Exchange</h3><q>EDI sends POs, ASNs, invoices &amp; sell-through to suppliers and carriers</q><p>The updated information is shared automatically with outside partners: factories, dye houses and package carriers.</p><span class="tag">Layer: EDI (6.1)</span></div>
+   <div class="det o" id="d4"><h3><i>4</i>Analyse</h3><q>Data warehouse builds forecasts, MILP scenarios &amp; pricing triggers</q><p>Historical and current data are combined to predict demand and propose decisions: how much to make, where to stock it, when to mark it down.</p><span class="tag">Layer: Data Warehouse (6.3)</span></div>
+   <div class="det o" id="d5"><h3><i>5</i>Decide</h3><q>Push volumes, Pull dyeing, ocean vs. air freight, markdown stages</q><p>People, not the system, approve the final decisions using the analysis. This is the only human step in the loop.</p><span class="tag">Human planners</span></div>
+   <div class="det g" id="d6"><h3><i>6</i>Execute</h3><q>Factories, hubs &amp; stores act; new scan data loops back to Step 1</q><p>Decisions are carried out in the real world. That activity creates new scans, which restart the cycle. The left arrow back to Capture is what makes this a <b>closed loop</b>: the system keeps learning and adjusting.</p><span class="tag">All partners</span></div>
+  </div>
+
+  <h3>What the colours mean</h3>
+  <p><b style="color:var(--green)">Green (1, 6)</b>: physical activity, where scanning and work happen. <b style="color:var(--blue)">Blue (2, 3)</b>: processing and communicating data. <b style="color:var(--org)">Orange (4, 5)</b>: thinking and deciding.</p>
+  <h3>The closing paragraph</h3>
+  <p>The stack gives <b>end-to-end visibility</b>, <b>removes paper-based coordination</b>, and enables <b>faster, data-driven decisions</b> across both the forward flow (factory to customer) and the reverse flow (returns and recycling).</p>
+ </div>
+</section>
+
+<section class="band" id="example">
+ <div class="wrap">
+  <h2>One shirt through the loop</h2>
+  <p class="sub">Use this when presenting: a customer in Manila buys a black HEATTECH shirt, size M.</p>
+  <ol class="walk">
+   <li class="g"><div><b>Capture</b>The POS scanner reads the shirt's RFID tag.</div></li>
+   <li class="b"><div><b>Transact</b>The ERP removes one unit from store stock and books the sale.</div></li>
+   <li class="b"><div><b>Exchange</b>EDI sends the sell-through data to the dye house.</div></li>
+   <li class="o"><div><b>Analyse</b>The data warehouse sees black size M selling faster than forecast during a cold week.</div></li>
+   <li class="o"><div><b>Decide</b>A planner approves dyeing more greige fabric black, by ocean freight, or spot air if stock is critical.</div></li>
+   <li class="g"><div><b>Execute</b>The dye house and factory produce it, the hub scans it in, and the loop starts again.</div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band alt" id="rubric">
+ <div class="wrap">
+  <h2>Why it scores: every tool links to another section</h2>
+  <p class="sub">Rubric criterion 5 asks for IT tools that are integrated, not treated in isolation.</p>
+  <div class="ties">
+   <div><b>EDI</b><p>Supports the greige decoupling point (3.2) and cuts the bullwhip effect (3.3).</p></div>
+   <div><b>RFID</b><p>Triggers Kanban replenishment (3) and grades returns (4.2).</p></div>
+   <div><b>Data Warehouse</b><p>Feeds the MILP model (5.1), pricing rules (5.2) and KPIs (7.2).</p></div>
+   <div><b>ERP</b><p>Runs Model 3 distribution (2.2) and automated markdowns (5.2).</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band fix" id="fixes">
+ <div class="wrap">
+  <h2>Three things to fix or be ready for</h2>
+  <ol>
+   <li><b>Spelling:</b> Figure 4 uses British “colour” and “Analyse”, but the report uses American “color”. Pick one, since Executive Polish is graded.</li>
+   <li><b>Four layers vs. six steps:</b> if asked, the four layers are the <i>tools</i> and the six steps are the <i>process</i>. Decide is the human step; Execute is the partners acting.</li>
+   <li><b>Center box:</b> it draws ERP and the Data Warehouse together, but 6.3 says they're separate. Explain that they are separate systems, shown together because both act as the central data source.</li>
+  </ol>
+ </div>
+</section>
+
+<footer>Study notes for Group 6's UNIQLO supply chain report, Section 6.</footer>
+</body>
+</html>
